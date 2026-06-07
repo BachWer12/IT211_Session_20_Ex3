@@ -1,0 +1,61 @@
+### =========================
+### 1. Login user minh
+### =========================
+
+POST http://localhost:8080/api/inventory/auth/login
+Content-Type: application/json
+
+{
+  "username": "minh",
+  "password": "123456"
+}
+
+### Copy accessToken và refreshToken sau khi login
+
+
+### =========================
+### 2. Gọi API thống kê my-summary
+### =========================
+
+GET http://localhost:8080/api/inventory/orders/my-summary
+Authorization: Bearer {{accessToken}}
+
+### Kết quả mong muốn:
+### {
+###   "totalSpent": 16450000.0,
+###   "purchasedItems": [
+###     "Laptop",
+###     "Mouse",
+###     "Keyboard"
+###   ]
+### }
+
+
+### =========================
+### 3. Refresh Access Token
+### =========================
+
+POST http://localhost:8080/api/inventory/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "{{refreshToken}}"
+}
+
+
+### =========================
+### 4. Logout
+### =========================
+
+POST http://localhost:8080/api/inventory/auth/logout
+Authorization: Bearer {{accessToken}}
+
+
+### =========================
+### 5. Gọi lại API bằng Access Token cũ
+### =========================
+
+GET http://localhost:8080/api/inventory/orders/my-summary
+Authorization: Bearer {{accessToken}}
+
+### Kết quả mong muốn: 401 Unauthorized
